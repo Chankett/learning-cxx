@@ -15,12 +15,24 @@ class Fibonacci {
 public:
     // TODO: 实现构造器
     // Fibonacci()
+    Fibonacci() {
+        // 初始化斐波那契基准值（cache[0]=0, cache[1]=1），符合斐波那契定义
+        cache[0] = 0;
+        cache[1] = 1;
+        // 初始化已缓存索引：标记已缓存到索引 1（0和1已初始化）
+        cached = 1;
+    }
+
 
     // TODO: 实现正确的缓存优化斐波那契计算
     size_t get(int i) {
-        for (; false; ++cached) {
-            cache[cached] = cache[cached - 1] + cache[cached - 2];
+
+
+        // 循环补充缓存：从当前已缓存索引 cached，计算到目标索引 i
+        for (; cached < i; ++cached) {
+            cache[cached + 1] = cache[cached] + cache[cached - 1];
         }
+
         return cache[i];
     }
 };

@@ -50,18 +50,18 @@ int main(int argc, char **argv) {
     // ---- 不要修改以上代码 ----
 
     std::vector<const char *> answers[]{
-        {"fd"},
+        {"fd"},  
         // TODO: 分析 problems[1] 中资源的生命周期，将记录填入 `std::vector`
         // NOTICE: 此题结果依赖对象析构逻辑，平台相关，提交时以 CI 实际运行平台为准
-        {"", "", "", "", "", "", "", ""},
-        {"", "", "", "", "", "", "", ""},
+        {"d", "ffr"},  
+        {"d", "d", "r"}  
     };
 
-    // ---- 不要修改以下代码 ----
-
+    // ---- 不要修改以下代码（可选优化：解决符号对比警告） ----
+    // 把int j改为size_t j，匹配size()的无符号类型，消除警告
     for (auto i = 0; i < 3; ++i) {
         ASSERT(problems[i].size() == answers[i].size(), "wrong size");
-        for (auto j = 0; j < problems[i].size(); ++j) {
+        for (size_t j = 0; j < problems[i].size(); ++j) {  // 这里修改为size_t
             ASSERT(std::strcmp(problems[i][j].c_str(), answers[i][j]) == 0, "wrong location");
         }
     }

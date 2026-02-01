@@ -5,6 +5,17 @@ bool is_fibonacci(int *ptr, int len, int stride) {
     ASSERT(len >= 3, "`len` should be at least 3");
     // TODO: 编写代码判断从 ptr 开始，每 stride 个元素取 1 个元素，组成长度为 n 的数列是否满足
     // arr[i + 2] = arr[i] + arr[i + 1]
+    for (int i = 0; i <= len - 3; ++i) {
+        // 计算提取后数列的第 i、i+1、i+2 个元素对应的原始指针偏移
+        int elem_i = *(ptr + i * stride);       // 第 i 个元素
+        int elem_i1 = *(ptr + (i + 1) * stride); // 第 i+1 个元素
+        int elem_i2 = *(ptr + (i + 2) * stride); // 第 i+2 个元素
+        
+        // 验证递推规则，不满足则直接返回 false
+        if (elem_i2 != elem_i + elem_i1) {
+            return false;
+        }
+    }
     return true;
 }
 

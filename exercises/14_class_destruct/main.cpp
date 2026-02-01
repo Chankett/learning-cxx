@@ -11,15 +11,22 @@ class DynFibonacci {
 
 public:
     // TODO: 实现动态设置容量的构造器
-    DynFibonacci(int capacity): cache(new ?), cached(?) {}
+    DynFibonacci(int capacity): cache(new size_t[capacity]), cached(1) {
+        // 显式初始化斐波那契初始项（动态分配的内置类型数组无自动初始化）
+        if (capacity >= 1) cache[0] = 0; // 斐波那契第0项
+        if (capacity >= 2) cache[1] = 1; // 斐波那契第1项
+    }
 
     // TODO: 实现析构器，释放缓存空间
-    ~DynFibonacci();
+    ~DynFibonacci() {
+        // 释放动态分配的数组（new[] 对应 delete[]，必须配对）
+        delete[] cache;
+    }
 
     // TODO: 实现正确的缓存优化斐波那契计算
     size_t get(int i) {
-        for (; false; ++cached) {
-            cache[cached] = cache[cached - 1] + cache[cached - 2];
+        for (; cached < i; ++cached) {
+            cache[cached + 1] = cache[cached] + cache[cached - 1];
         }
         return cache[i];
     }
